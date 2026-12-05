@@ -1,0 +1,21 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Promociones del mes - Barrio Norte";
+}
+<h1>Promociones del mes · Barrio Norte</h1>
+<div class="mensaje">@ViewData["Message"]</div>
+<table>
+    <thead>
+        <tr><th>Producto</th><th>Antes (Bs)</th><th>Ahora (Bs)</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td><a href="/productos/detalle/@p.Id">@p.Nombre</a></td>
+            <td class="tachado">@p.Precio.ToString("0.00")</td>
+            <td><strong>@(p.PrecioOferta?.ToString("0.00"))</strong></td>
+        </tr>
+    }
+    </tbody>
+</table>

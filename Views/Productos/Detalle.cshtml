@@ -1,0 +1,14 @@
+@model Producto
+@{
+    ViewData["Title"] = Model.Nombre;
+}
+<h1>@Model.Nombre</h1>
+@if (Model.EnOferta)
+{
+    <p><span class="tachado">Bs @Model.Precio.ToString("0.00")</span> &nbsp; <strong>Bs @(Model.PrecioOferta?.ToString("0.00"))</strong> <span class="tag">En oferta</span></p>
+}
+else
+{
+    <p><strong>Bs @Model.Precio.ToString("0.00")</strong></p>
+}
+<p><a href="/Productos">&larr; Volver a productos</a></p>
